@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Netlify Forms detection</title>
+</head>
+<body>
+<!--
+  このファイルはNetlify Formsの検出専用です。
+  Next.js Runtime (@netlify/plugin-nextjs v5) はページのプリレンダー出力を
+  独自形式で扱うため、Next.js側のフォームをNetlifyのフォーム検出ボットが
+  認識できません。public/ 配下はビルドパイプラインを経由せずそのまま公開
+  ディレクトリにコピーされるため、ここに実フォームと同一のname属性を持つ
+  静的フォームを置くことで、Netlifyに "contact" フォームを登録します。
+  実際の送信は /contact ページからAJAXでこのURLにPOSTされます。
+-->
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="contact" />
+  <input name="bot-field" />
+  <input name="name" />
+  <input name="email" />
+  <input name="phone" />
+  <input name="location" />
+  <input name="topic" />
+  <input name="industry" />
+  <textarea name="message"></textarea>
+  <input name="contact_method" />
+  <input name="privacy_agree" />
+</form>
+</body>
+</html>
